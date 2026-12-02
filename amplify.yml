@@ -1,0 +1,20 @@
+# AWS Amplify Hosting (SSR). Set the env vars from .env.example in Amplify → Hosting → Environment variables.
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - npm ci
+    build:
+      commands:
+        # Server-side env vars must be written to .env.production to reach the SSR runtime on Amplify.
+        - env | grep -E '^(LAUNCHKIT_|SITE_URL|NO_INDEX|NEXT_PUBLIC_)' >> .env.production
+        - npm run build
+  artifacts:
+    baseDirectory: .next
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - .next/cache/**/*
+      - node_modules/**/*
