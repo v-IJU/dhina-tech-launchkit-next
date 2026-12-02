@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import { cookies } from 'next/headers';
 import type { CSSProperties } from 'react';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { LANG_COOKIE, config } from '@/lib/config';
+import { publicApiUrl } from '@/lib/public-config';
 import { getMenus, getSite } from '@/lib/content';
 import { currentCustomer } from '@/lib/shop';
 import './globals.css';
@@ -36,6 +38,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           {children}
         </main>
         <Footer site={site} items={menus.footer} />
+        {/* Website chat bubble (LaunchKit → Integrations → Website chat). Chats become tickets. */}
+        {site.features.chat_widget && <Script src={`${publicApiUrl}/chat-widget.js`} strategy="afterInteractive" />}
       </body>
     </html>
   );

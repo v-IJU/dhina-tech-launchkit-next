@@ -26,6 +26,7 @@ export type Site = {
     contact_form: boolean;
     customer_accounts: boolean;
     customer_registration: boolean;
+    chat_widget?: boolean;
   };
 };
 

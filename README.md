@@ -9,6 +9,10 @@ A minimal Next.js 16 website that uses **LaunchKit** as its CMS and customer API
 
 Staff edit everything in the LaunchKit admin panel; this site shows it and refreshes within seconds of a save.
 
+**Website chat:** when it's switched on in LaunchKit (Integrations › Website chat), the chat bubble
+loads automatically (`/chat-widget.js` from LaunchKit). Chats become tickets there. It needs this site
+in LaunchKit's `CORS_ALLOWED_ORIGINS`.
+
 **Included:** CMS pages (all 12 page-builder blocks), blog (list, search, tags, categories, post page,
 related posts), header and footer menus, contact form, newsletter, language switcher, SEO (titles,
 Open Graph, JSON-LD, sitemap.xml, robots.txt), customer accounts (register, sign in with two-factor,
